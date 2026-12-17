@@ -1,0 +1,6 @@
+{
+  "name": "ELANZA",
+  "description": "ELANZA – Azərbaycanın universal elan platforması. Avtomobil, daşınmaz əmlak, elektronika, telefon, iş elanları və xidmətlər bir məkanda.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

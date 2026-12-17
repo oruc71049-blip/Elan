@@ -1,0 +1,618 @@
+{
+  "entities": {
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Trusted RBAC document granting admin or moderator privileges.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "role": { "type": "string", "enum": ["admin", "moderator"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Private user account profile containing PII (owner and admin read-only).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "username": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "photoUrl": { "type": "string", "maxLength": 1000 },
+        "cityId": { "type": "string", "maxLength": 80 },
+        "cityName": { "type": "string", "maxLength": 100 },
+        "accountType": { "type": "string", "enum": ["personal", "business"] },
+        "role": { "type": "string", "enum": ["user", "moderator", "admin"] },
+        "isBlocked": { "type": "boolean" },
+        "isVerified": { "type": "boolean" },
+        "balance": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "fullName",
+        "username",
+        "email",
+        "phone",
+        "photoUrl",
+        "cityId",
+        "cityName",
+        "accountType",
+        "role",
+        "isBlocked",
+        "isVerified",
+        "balance",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public non-PII seller profile shown on ad detail and storefront pages.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "username": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "photoUrl": { "type": "string", "maxLength": 1000 },
+        "cityName": { "type": "string", "maxLength": 100 },
+        "accountType": { "type": "string", "enum": ["personal", "business"] },
+        "isVerified": { "type": "boolean" },
+        "ratingAvg": { "type": "number" },
+        "ratingCount": { "type": "number" },
+        "isOnline": { "type": "boolean" },
+        "lastSeen": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "username",
+        "photoUrl",
+        "cityName",
+        "accountType",
+        "isVerified",
+        "ratingAvg",
+        "ratingCount",
+        "isOnline",
+        "lastSeen",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ViewHistoryItem": {
+      "title": "ViewHistoryItem",
+      "description": "Personal recently viewed ad record.",
+      "type": "object",
+      "properties": {
+        "adId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "price": { "type": "number" },
+        "currency": { "type": "string", "enum": ["AZN", "USD", "EUR"] },
+        "image": { "type": "string", "maxLength": 1000 },
+        "cityName": { "type": "string", "maxLength": 100 },
+        "viewedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adId", "title", "price", "currency", "image", "cityName", "viewedAt"]
+    },
+    "BlockedUser": {
+      "title": "BlockedUser",
+      "description": "Record of a user blocked from messaging.",
+      "type": "object",
+      "properties": {
+        "blockedUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["blockedUid", "displayName", "createdAt"]
+    },
+    "Ad": {
+      "title": "Ad",
+      "description": "Classified advertisement listing document.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "sellerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "sellerPhoto": { "type": "string", "maxLength": 1000 },
+        "sellerVerified": { "type": "boolean" },
+        "sellerAccountType": { "type": "string", "enum": ["personal", "business"] },
+        "shopId": { "type": "string", "maxLength": 128 },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "subcategoryId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "adType": { "type": "string", "enum": ["satilir", "kiraye", "alinir", "xidmet", "is"] },
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 5000 },
+        "price": { "type": "number" },
+        "currency": { "type": "string", "enum": ["AZN", "USD", "EUR"] },
+        "priceNegotiable": { "type": "boolean" },
+        "condition": { "type": "string", "enum": ["yeni", "islenmis", "ferq_etmez"] },
+        "cityId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "cityName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "districtName": { "type": "string", "maxLength": 100 },
+        "address": { "type": "string", "maxLength": 240 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "placeId": { "type": "string", "maxLength": 200 },
+        "images": { "type": "array" },
+        "videoUrl": { "type": "string", "maxLength": 1000 },
+        "hasImages": { "type": "boolean" },
+        "hasVideo": { "type": "boolean" },
+        "attributes": { "type": "object" },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "pending", "active", "rejected", "expired", "hidden", "sold"]
+        },
+        "rejectionReason": { "type": "string", "maxLength": 400 },
+        "isVip": { "type": "boolean" },
+        "isPremium": { "type": "boolean" },
+        "vipUntil": { "type": "string", "format": "date-time" },
+        "premiumUntil": { "type": "string", "format": "date-time" },
+        "viewsCount": { "type": "number" },
+        "favoritesCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "expiresAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "sellerName",
+        "sellerPhoto",
+        "sellerVerified",
+        "sellerAccountType",
+        "shopId",
+        "categoryId",
+        "subcategoryId",
+        "adType",
+        "title",
+        "slug",
+        "description",
+        "price",
+        "currency",
+        "priceNegotiable",
+        "condition",
+        "cityId",
+        "cityName",
+        "districtName",
+        "address",
+        "lat",
+        "lng",
+        "placeId",
+        "images",
+        "videoUrl",
+        "hasImages",
+        "hasVideo",
+        "attributes",
+        "status",
+        "rejectionReason",
+        "isVip",
+        "isPremium",
+        "viewsCount",
+        "favoritesCount",
+        "createdAt",
+        "updatedAt",
+        "expiresAt"
+      ]
+    },
+    "AdContact": {
+      "title": "AdContact",
+      "description": "Isolated seller contact phone/WhatsApp retrieved only on explicit reveal click.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "contactName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "contactPhone": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "contactWhatsapp": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "contactName", "contactPhone", "contactWhatsapp", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Main marketplace category.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "icon": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "order": { "type": "number" },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["name", "slug", "icon", "order", "isActive"]
+    },
+    "Subcategory": {
+      "title": "Subcategory",
+      "description": "Subcategory belonging to a main category.",
+      "type": "object",
+      "properties": {
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "order": { "type": "number" }
+      },
+      "required": ["categoryId", "name", "slug", "order"]
+    },
+    "CategoryField": {
+      "title": "CategoryField",
+      "description": "Admin-managed dynamic form field definition for a category.",
+      "type": "object",
+      "properties": {
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "key": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "label": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "type": { "type": "string", "enum": ["text", "number", "select", "boolean", "textarea"] },
+        "required": { "type": "boolean" },
+        "filterable": { "type": "boolean" },
+        "options": { "type": "array" },
+        "unit": { "type": "string", "maxLength": 20 },
+        "placeholder": { "type": "string", "maxLength": 120 },
+        "order": { "type": "number" }
+      },
+      "required": ["categoryId", "key", "label", "type", "required", "filterable", "options", "unit", "placeholder", "order"]
+    },
+    "Location": {
+      "title": "Location",
+      "description": "Azerbaijan city or region with settlements and default center coordinates.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "type": { "type": "string", "enum": ["city", "region"] },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "districts": { "type": "array" },
+        "order": { "type": "number" }
+      },
+      "required": ["name", "type", "lat", "lng", "districts", "order"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct messaging conversation between two users.",
+      "type": "object",
+      "properties": {
+        "participantA": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "participantB": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "participants": { "type": "array" },
+        "nameA": { "type": "string", "maxLength": 120 },
+        "nameB": { "type": "string", "maxLength": 120 },
+        "photoA": { "type": "string", "maxLength": 1000 },
+        "photoB": { "type": "string", "maxLength": 1000 },
+        "adId": { "type": "string", "maxLength": 128 },
+        "adTitle": { "type": "string", "maxLength": 160 },
+        "adImage": { "type": "string", "maxLength": 1000 },
+        "lastMessage": { "type": "string", "maxLength": 500 },
+        "lastSenderId": { "type": "string", "maxLength": 128 },
+        "unreadA": { "type": "number" },
+        "unreadB": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "participantA",
+        "participantB",
+        "participants",
+        "nameA",
+        "nameB",
+        "photoA",
+        "photoB",
+        "adId",
+        "adTitle",
+        "adImage",
+        "lastMessage",
+        "lastSenderId",
+        "unreadA",
+        "unreadB",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Single chat message inside a conversation.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "text": { "type": "string", "maxLength": 2000 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "text", "imageUrl", "isRead", "createdAt"]
+    },
+    "Favorite": {
+      "title": "Favorite",
+      "description": "User saved ad record with saved price for price-change tracking.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "adId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "savedPrice": { "type": "number" },
+        "currency": { "type": "string", "enum": ["AZN", "USD", "EUR"] },
+        "adTitle": { "type": "string", "maxLength": 160 },
+        "adImage": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "adId", "savedPrice", "currency", "adTitle", "adImage", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app notification addressed to a single user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorId": { "type": "string", "maxLength": 128 },
+        "type": {
+          "type": "string",
+          "enum": ["message", "ad_approved", "ad_rejected", "ad_expired", "favorite", "price_change", "vip", "review", "system"]
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "body": { "type": "string", "maxLength": 500 },
+        "link": { "type": "string", "maxLength": 200 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "actorId", "type", "title", "body", "link", "isRead", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Seller rating and review (one review per reviewer per target seller).",
+      "type": "object",
+      "properties": {
+        "reviewerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reviewerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "reviewerPhoto": { "type": "string", "maxLength": 1000 },
+        "targetUserId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "shopId": { "type": "string", "maxLength": 128 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 3, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reviewerId", "reviewerName", "reviewerPhoto", "targetUserId", "shopId", "rating", "comment", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Abuse report submitted by a user regarding an ad or seller.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "targetType": { "type": "string", "enum": ["ad", "user", "shop", "message"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reason": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "details": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["open", "resolved", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "details", "status", "createdAt"]
+    },
+    "Shop": {
+      "title": "Shop",
+      "description": "Business seller storefront profile.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "logoUrl": { "type": "string", "maxLength": 1000 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "cityName": { "type": "string", "maxLength": 100 },
+        "address": { "type": "string", "maxLength": 240 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "followersCount": { "type": "number" },
+        "ratingAvg": { "type": "number" },
+        "ratingCount": { "type": "number" },
+        "isVerified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "slug",
+        "logoUrl",
+        "description",
+        "phone",
+        "cityName",
+        "address",
+        "lat",
+        "lng",
+        "followersCount",
+        "ratingAvg",
+        "ratingCount",
+        "isVerified",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ShopFollower": {
+      "title": "ShopFollower",
+      "description": "User following a shop.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "VipPackage": {
+      "title": "VipPackage",
+      "description": "Admin-managed ad promotion package (VIP, Premium, boost, extend).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "kind": { "type": "string", "enum": ["vip", "premium", "boost", "extend"] },
+        "price": { "type": "number" },
+        "currency": { "type": "string", "enum": ["AZN", "USD", "EUR"] },
+        "durationDays": { "type": "number" },
+        "description": { "type": "string", "maxLength": 300 },
+        "isActive": { "type": "boolean" },
+        "order": { "type": "number" }
+      },
+      "required": ["name", "kind", "price", "currency", "durationDays", "description", "isActive", "order"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Payment and promotion transaction request record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userName": { "type": "string", "maxLength": 120 },
+        "packageId": { "type": "string", "maxLength": 80 },
+        "packageName": { "type": "string", "maxLength": 120 },
+        "adId": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["vip", "premium", "boost", "extend", "topup"] },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["AZN", "USD", "EUR"] },
+        "status": { "type": "string", "enum": ["pending", "completed", "cancelled"] },
+        "note": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "packageId", "packageName", "adId", "type", "amount", "currency", "status", "note", "createdAt"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Admin-managed promotional banner.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "subtitle": { "type": "string", "maxLength": 240 },
+        "ctaLabel": { "type": "string", "maxLength": 40 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "linkUrl": { "type": "string", "maxLength": 500 },
+        "placement": { "type": "string", "enum": ["home_mid", "home_bottom", "listing_top"] },
+        "isActive": { "type": "boolean" },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subtitle", "ctaLabel", "imageUrl", "linkUrl", "placement", "isActive", "order", "createdAt"]
+    },
+    "Settings": {
+      "title": "Settings",
+      "description": "Platform configuration document (site, seo, pages).",
+      "type": "object",
+      "properties": {
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["updatedAt"]
+    },
+    "AdminLog": {
+      "title": "AdminLog",
+      "description": "Immutable audit log entry for administrative operations.",
+      "type": "object",
+      "properties": {
+        "adminId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "adminEmail": { "type": "string", "maxLength": 200 },
+        "action": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "targetType": { "type": "string", "maxLength": 60 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminId", "adminEmail", "action", "targetType", "targetId", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Trusted admin and moderator role assignments."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private user profile with PII (owner/admin only)."
+    },
+    "/users/{userId}/viewHistory/{adId}": {
+      "schema": { "$ref": "#/entities/ViewHistoryItem" },
+      "description": "Owner-only recently viewed ads."
+    },
+    "/users/{userId}/blocked/{blockedUid}": {
+      "schema": { "$ref": "#/entities/BlockedUser" },
+      "description": "Owner-only blocked users list."
+    },
+    "/publicProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Non-PII public seller summary."
+    },
+    "/ads/{adId}": {
+      "schema": { "$ref": "#/entities/Ad" },
+      "description": "Classified advertisement listings."
+    },
+    "/ads/{adId}/contact/{docId}": {
+      "schema": { "$ref": "#/entities/AdContact" },
+      "description": "Seller contact phone revealed on explicit click."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Main marketplace categories."
+    },
+    "/subcategories/{subcategoryId}": {
+      "schema": { "$ref": "#/entities/Subcategory" },
+      "description": "Marketplace subcategories."
+    },
+    "/categoryFields/{fieldId}": {
+      "schema": { "$ref": "#/entities/CategoryField" },
+      "description": "Dynamic per-category form field definitions."
+    },
+    "/locations/{locationId}": {
+      "schema": { "$ref": "#/entities/Location" },
+      "description": "Azerbaijan cities, regions, and settlements."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Direct messaging threads between two users."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Messages inside a conversation."
+    },
+    "/favorites/{favoriteId}": {
+      "schema": { "$ref": "#/entities/Favorite" },
+      "description": "User saved ads with price tracking."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User notifications."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Seller reviews (one per reviewer/target)."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "User abuse reports."
+    },
+    "/shops/{shopId}": {
+      "schema": { "$ref": "#/entities/Shop" },
+      "description": "Business storefront profiles."
+    },
+    "/shops/{shopId}/followers/{userId}": {
+      "schema": { "$ref": "#/entities/ShopFollower" },
+      "description": "Followers of a business shop."
+    },
+    "/vipPackages/{packageId}": {
+      "schema": { "$ref": "#/entities/VipPackage" },
+      "description": "VIP and Premium promotion packages."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Payment and promotion request records."
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/Banner" },
+      "description": "Advertising banners."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/Settings" },
+      "description": "Platform settings (site, seo, pages)."
+    },
+    "/adminLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminLog" },
+      "description": "Immutable admin audit log."
+    }
+  }
+}
